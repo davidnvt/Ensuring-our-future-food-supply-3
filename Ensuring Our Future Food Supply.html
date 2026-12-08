@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ensuring Our Future Food Supply | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .notes-box .notes-sub { font-weight: 700; font-style: italic; margin: 4px 0 0 4px; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>Ensuring our future food supply</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p><span class="v b2" data-word="Climate change">Climate change</span> and new diseases <span class="v b2" data-word="threaten">threaten</span> the limited <span class="v b2" data-word="varieties">varieties</span> of seeds we depend on for food. Luckily, we still have many of the seeds used in the past – but we must take steps to save them.</p>
+        <p>Six miles outside the town of Decorah, Iowa in the USA, an 890 acre stretch of rolling fields and woods called Heritage Farm is <span class="v b2" data-word="letting its crops go to seed">letting its crops go to seed</span>. Everything about Heritage Farm is <span class="v b2" data-word="in stark contrast to">in stark contrast to</span> the surrounding acres of <span class="v b2" data-word="intensively farmed fields">intensively farmed fields</span> of corn and <span class="v b2" data-word="soybean">soybean</span> that are <span class="v b1" data-word="typical">typical</span> of modern <span class="v b1" data-word="agriculture">agriculture</span>. Heritage Farm <span class="v b2" data-word="is devoted to">is devoted to</span> collecting rather than growing seeds. It is home to the Seed Savers Exchange, one of the largest nongovernment owned seed banks in the United States.</p>
+        <p>In 1975 Diane Ott Whealy was given the <span class="v b2" data-word="seedlings">seedlings</span> of two plant varieties that her great grandfather had brought to America from Bavaria in 1870: Grandpa Ott’s <span class="v b2" data-word="morning glory">morning glory</span> and his German Pink tomato. Wanting to <span class="v b2" data-word="preserve">preserve</span> similar traditional varieties, known as <span class="v b2" data-word="heirloom plants">heirloom plants</span>, Diane and her husband, Kent, decided to establish a place where the seeds of the past could be kept and traded. The <span class="v b2" data-word="exchange">Exchange</span> now has more than 13,000 members, and the many thousands of heirloom varieties they have <span class="v b2" data-word="donated">donated</span> are kept in Heritage Farm’s <span class="v b2" data-word="cellars">cellars</span>. Diane and her husband frequently select a range of these seeds and, as you walk around a red <span class="v b2" data-word="barn">barn</span> that is covered in Grandpa Ott’s beautiful morning glory blossoms, you come across the different vegetables, <span class="v b1" data-word="herbs">herbs</span>, and flowers they have planted there.</p>
+        <p>"Each year our members list their seeds in this," Diane Ott Whealy says, handing over a copy of the Seed Savers Exchange 2010 Yearbook. It is as thick as a big city <span class="v b2" data-word="telephone directory">telephone directory</span>, with page after page of <span class="v b2" data-word="exotic">exotic</span> beans, garlic, potatoes, peppers, apples, pears, and plums – each with its own name and personal history. For example, there’s an Estonian Yellow Cherry tomato, which was brought to the seed bank by "an elderly Russian lady" who lived in Tallinn, and a Persian Star garlic from "a bazaar in Samarkand." There’s also a bean donated by <span class="v b2" data-word="archaeologists">archaeologists</span> "searching for pygmy elephant fossils in New Mexico".</p>
+        <p>Heirloom vegetables have become fashionable in the USA and Europe over the past decade, prized by a food movement that <span class="v b2" data-word="emphasizes">emphasizes</span> eating locally and preserving the flavor of heirloom varieties. Found mostly in farmers’ markets, heirloom varieties have been <span class="v b2" data-word="squeezed">squeezed</span> out of supermarkets in favor of modern single variety fruits and vegetables bred to ship well and have a uniform appearance, not to enhance flavor. But the movement to preserve heirloom varieties goes way beyond the current interest in North America and Europe in tasty, locally grown food. It’s also a campaign to protect the world’s future food supply. Most people in the well fed world give little thought to where their food comes from or how it’s grown. They <span class="v b1" data-word="wander">wander</span> through <span class="v b2" data-word="well stocked supermarkets">well stocked supermarkets</span> without realizing that there may be problems ahead. We’ve been hearing for some time about the loss of <span class="v b2" data-word="flora and fauna">flora and fauna</span> in our rainforests. Very little, by contrast, is being said or done about the <span class="v b2" data-word="parallel">parallel</span> decline in the <span class="v b2" data-word="diversity">diversity</span> of the foods we eat.</p>
+        <p>Food variety <span class="v b2" data-word="extinction">extinction</span> is happening all over the world – and it’s happening fast. In the United States an estimated 90 percent of historic fruit and vegetable varieties are no longer grown. Of the 7,000 different apple varieties that were grown in the 1800s, fewer than a hundred remain. In the Philippines thousands of varieties of rice once <span class="v b2" data-word="thrived">thrived</span>; now only about a hundred are grown there. In China 90 percent of the wheat varieties cultivated just a hundred years ago have disappeared. <span class="v b2" data-word="Experts">Experts</span> <span class="v b2" data-word="estimate">estimate</span> that in total we have lost more than 50 percent of the world’s food varieties over the past century.</p>
+        <p>Why is this a problem? Because if disease or future climate change affects one of <span class="v b2" data-word="the handful of">the handful of</span> plants we’ve come to depend on to feed our growing planet, we might <span class="v b2" data-word="desperately">desperately</span> need one of those varieties we’ve let become extinct. The loss of the world’s <span class="v b2" data-word="cereal">cereal</span> diversity is <span class="v b2" data-word="a particular cause for concern">a particular cause for concern</span>. A <span class="v b2" data-word="fungus">fungus</span> called Ug99, which was first <span class="v b2" data-word="identified">identified</span> in Uganda in 1999, is spreading across the world’s wheat crops. From Uganda it moved to Kenya, Ethiopia, Sudan, and Yemen. By 2007 it had jumped the Persian Gulf into Iran. Scientists <span class="v b2" data-word="predict">predict</span> that the fungus will soon <span class="v b2" data-word="make its way into">make its way into</span> India and Pakistan, then spread to Russia and China, and <span class="v b2" data-word="eventually">eventually</span> the USA.</p>
+        <p><span class="v b2" data-word="Roughly">Roughly</span> 90 percent of the world’s wheat has no <span class="v b2" data-word="defense">defense</span> against this particular fungus. If it reached the USA, an estimated one billion dollars’ worth of <span class="v b1" data-word="crops">crops</span> would be at risk. Scientists believe that in Asia and Africa alone, the portion currently in danger could leave one billion people without their <span class="v b2" data-word="primary">primary</span> food source. A <span class="v b2" data-word="famine">famine</span> with significant <span class="v b2" data-word="humanitarian consequences">humanitarian consequences</span> could follow, according to Rick Ward of Cornell University.</p>
+        <p>The population of the world is expected to reach nine billion by 2045. Some experts say we’ll need to double our food production to <span class="v b2" data-word="keep up with">keep up with</span> this growth. Given the added challenge of climate change and disease, it is becoming ever more <span class="v b1" data-word="urgent">urgent</span> to find ways to increase <span class="v b2" data-word="food yield">food yield</span>. The world has become increasingly dependent upon a technology driven, one size fits all approach to food supply. Yet the best hope for <span class="v b2" data-word="securing">securing</span> our food’s future may depend on our ability to <span class="v b2" data-word="preserve">preserve</span> the <span class="v b2" data-word="locally cultivated foods">locally cultivated foods</span> of the past.</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: "TRUE", q2: "FALSE", q3: "NOT GIVEN", q4: "FALSE", q5: "TRUE", q6: "NOT GIVEN", q7: "TRUE",
+        q8: ["appearance"], q9: ["rainforests", "rainforest"], q10: ["apple", "apples"],
+        q11: ["50", "50%", "50 %", "50 percent", "fifty"], q12: ["famine"], q13: ["population"]
+    };
+    const ANS_DISPLAY = { 11: "50" };
+
+    const tfStatements = {
+        1: "Heritage Farm is different from most other nearby farms.",
+        2: "Most nongovernment owned seed banks are bigger than Seed Savers Exchange.",
+        3: "Diane Ott Whealy’s grandfather taught her a lot about seed varieties.",
+        4: "The seeds people give to the Seed Savers Exchange are stored outdoors.",
+        5: "Diane and her husband choose which heirloom seeds to grow on Heritage Farm.",
+        6: "The seeds are listed in alphabetical order in The Seed Savers Exchange Yearbook.",
+        7: "The Seed Savers Exchange Yearbook describes how each seed was obtained."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "Heritage Farm is <b>different from</b> most other <b>nearby farms</b>.",
+            loc: "Đoạn 2, câu 2",
+            quote: "Everything about Heritage Farm is <b>in stark contrast to the surrounding acres</b> of intensively farmed fields of corn and soybean that are typical of modern agriculture.",
+            vi: "\"in stark contrast to\" (hoàn toàn trái ngược với) = \"different from\". \"the surrounding acres ... typical of modern agriculture\" (những cánh đồng xung quanh, điển hình của nông nghiệp hiện đại) = \"most other nearby farms\". Đáp án: <b>TRUE</b>.",
+            tip: "\"surrounding\" là từ đồng nghĩa quen thuộc của \"nearby\". Câu tiếp theo cũng xác nhận: trang trại này thu thập hạt giống chứ không chỉ trồng trọt."
+        },
+        2: {
+            kw: "<b>Most</b> nongovernment owned seed banks are <b>bigger than</b> Seed Savers Exchange.",
+            loc: "Đoạn 2, câu cuối",
+            quote: "It is home to the Seed Savers Exchange, <b>one of the largest nongovernment owned seed banks</b> in the United States.",
+            vi: "Seed Savers Exchange là <b>một trong những</b> ngân hàng hạt giống tư nhân <b>lớn nhất</b> nước Mỹ, nên phần lớn các ngân hàng khác phải nhỏ hơn nó. Đề nói ngược lại (\"most ... are bigger\"). Đáp án: <b>FALSE</b>.",
+            tip: "\"one of the largest\" nghĩa là chỉ có rất ít nơi lớn hơn. Vì vậy \"most are bigger\" mâu thuẫn trực tiếp với bài."
+        },
+        3: {
+            kw: "Diane Ott Whealy’s grandfather <b>taught her</b> a lot about seed varieties.",
+            loc: "Đoạn 3, câu 1",
+            quote: "In 1975 Diane Ott Whealy <b>was given the seedlings of two plant varieties that her great grandfather had brought to America</b> from Bavaria in 1870...",
+            vi: "Bài chỉ nói bà được tặng cây con của hai giống cây mà cụ cố (great grandfather) mang từ Bavaria sang Mỹ năm 1870. Bài không nói ông/cụ có <b>dạy</b> bà điều gì về hạt giống. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Bẫy: \"Grandpa Ott\" xuất hiện nhiều lần nên dễ tưởng có thông tin. Hãy tìm đúng hành động \"taught\" trong bài; không có thì chọn NOT GIVEN."
+        },
+        4: {
+            kw: "The seeds people <b>give</b> to the Seed Savers Exchange are stored <b>outdoors</b>.",
+            loc: "Đoạn 3, câu 3",
+            quote: "...the many thousands of heirloom varieties they have <b>donated</b> are <b>kept in Heritage Farm’s cellars</b>.",
+            vi: "\"give\" = \"donated\" (quyên góp). \"stored\" = \"kept\". Hạt giống được cất trong <b>tầng hầm</b> (cellars), tức là trong nhà, không phải ngoài trời. Đáp án: <b>FALSE</b>.",
+            tip: "Câu sau có nói ông bà trồng một số hạt ngoài vườn, nhưng đó chỉ là \"a range of these seeds\" được chọn ra. Nơi lưu trữ hạt quyên góp là cellars."
+        },
+        5: {
+            kw: "Diane and her husband <b>choose</b> which heirloom seeds <b>to grow</b> on Heritage Farm.",
+            loc: "Đoạn 3, câu cuối",
+            quote: "Diane and her husband <b>frequently select a range of these seeds</b> and ... you come across the different vegetables, herbs, and flowers <b>they have planted there</b>.",
+            vi: "\"choose\" = \"select\" (chọn). \"grow\" = \"planted\" (trồng). Hai vợ chồng chọn một số hạt giống và trồng ngay tại trang trại. Đáp án: <b>TRUE</b>.",
+            tip: "Câu trong bài khá dài, chen giữa là đoạn tả nhà kho đỏ và hoa bìm bìm. Hãy đọc đến hết câu để thấy \"planted there\"."
+        },
+        6: {
+            kw: "The seeds are listed in <b>alphabetical order</b> in the Yearbook.",
+            loc: "Đoạn 4, câu 1 và câu 2",
+            quote: "\"Each year our members <b>list their seeds</b> in this\" ... It is as thick as a big city telephone directory, with <b>page after page of exotic beans, garlic, potatoes</b>...",
+            vi: "Bài nói hạt giống được liệt kê trong cuốn niên giám dày như danh bạ điện thoại, nhưng không nói chúng được xếp theo <b>thứ tự bảng chữ cái</b> hay không. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Bẫy: danh bạ điện thoại thường xếp theo ABC, nhưng bài chỉ so sánh <b>độ dày</b>. Đừng suy luận thêm ngoài bài."
+        },
+        7: {
+            kw: "The Yearbook <b>describes how each seed was obtained</b>.",
+            loc: "Đoạn 4, câu 2 và câu 3",
+            quote: "...each with its own name and <b>personal history</b>. For example, there’s an Estonian Yellow Cherry tomato, which <b>was brought to the seed bank by \"an elderly Russian lady\"</b>...",
+            vi: "Mỗi loại hạt có \"personal history\" (lý lịch riêng), và các ví dụ cho thấy hạt đến từ đâu, do ai mang tới (một cụ bà người Nga, một khu chợ ở Samarkand, các nhà khảo cổ). Tức là niên giám ghi lại cách có được từng hạt giống. Đáp án: <b>TRUE</b>.",
+            tip: "Các ví dụ sau \"For example\" là bằng chứng cụ thể cho \"personal history\". Hãy dùng chúng để xác nhận ý của đề."
+        },
+        8: {
+            kw: "want fruit and vegetables to be <b>standard</b> in their ______",
+            loc: "Đoạn 5, câu 2",
+            quote: "...in favor of modern single variety fruits and vegetables bred to ship well and <b>have a uniform appearance</b>, not to enhance flavor.",
+            vi: "\"standard\" (đồng nhất, theo chuẩn) = \"uniform\". Ý trước của ghi chú (\"transport well\") ứng với \"ship well\". Đáp án: <b>appearance</b> (vẻ bề ngoài).",
+            tip: "Không điền \"flavor\": bài nói rõ giống hiện đại <b>không</b> nhằm cải thiện hương vị."
+        },
+        9: {
+            kw: "people know about <b>plants disappearing</b> from ______",
+            loc: "Đoạn 5, hai câu cuối",
+            quote: "We’ve been hearing for some time about <b>the loss of flora and fauna in our rainforests</b>. Very little, by contrast, is being said or done about the parallel decline in the diversity of the foods we eat.",
+            vi: "\"people know about\" = \"We’ve been hearing for some time about\". \"plants disappearing\" = \"the loss of flora\" (sự mất đi của hệ thực vật). Đáp án: <b>rainforests</b> (rừng mưa nhiệt đới).",
+            tip: "\"very few know about the decline\" trong ghi chú ứng với \"Very little ... is being said\". Đây là dấu hiệu xác nhận bạn đang ở đúng chỗ."
+        },
+        10: {
+            kw: "<b>less than 100</b> of the types of ______ once available <b>in the USA</b>",
+            loc: "Đoạn 6, câu 3",
+            quote: "Of the 7,000 different <b>apple</b> varieties that were grown in the 1800s, <b>fewer than a hundred remain</b>.",
+            vi: "\"less than 100\" = \"fewer than a hundred\". \"once available\" = \"were grown in the 1800s\". Đáp án: <b>apple</b> (táo).",
+            tip: "Bẫy: lúa gạo ở Philippines cũng có \"about a hundred\", nhưng đó là \"khoảng 100\" và ở Philippines, không phải ở Mỹ."
+        },
+        11: {
+            kw: "<b>over</b> ______ % of food varieties <b>around the world</b> have disappeared <b>in the last 100 years</b>",
+            loc: "Đoạn 6, câu cuối",
+            quote: "Experts estimate that in total we have lost <b>more than 50 percent</b> of the world’s food varieties <b>over the past century</b>.",
+            vi: "\"over\" = \"more than\". \"in the last 100 years\" = \"over the past century\". Đáp án: <b>50</b>.",
+            tip: "Ghi chú đã có sẵn ký hiệu %, nên chỉ cần viết số \"50\". Đừng nhầm với 90 (tỷ lệ ở Mỹ và ở Trung Quốc)."
+        },
+        12: {
+            kw: "<b>Rick Ward</b> believes the threat ... in <b>Asia and Africa</b> might lead to a ______",
+            loc: "Đoạn 8, hai câu cuối",
+            quote: "Scientists believe that in Asia and Africa alone, the portion currently in danger could leave one billion people without their primary food source. <b>A famine</b> with significant humanitarian consequences <b>could follow, according to Rick Ward</b> of Cornell University.",
+            vi: "\"might lead to\" = \"could follow\" (có thể xảy ra sau đó). Hậu quả Rick Ward nhắc tới là <b>famine</b> (nạn đói).",
+            tip: "Tên riêng \"Rick Ward\" là mốc định vị nhanh nhất. Chỉ điền một từ, không ghi \"humanitarian consequences\"."
+        },
+        13: {
+            kw: "<b>twice the amount of food</b> may be needed because of an <b>increase</b> in ______",
+            loc: "Đoạn 9, câu 1 và câu 2",
+            quote: "<b>The population of the world is expected to reach nine billion</b> by 2045. Some experts say we’ll need to <b>double our food production</b> to keep up with this growth.",
+            vi: "\"twice the amount\" = \"double\". \"increase\" = \"growth\" (sự tăng trưởng), mà sự tăng trưởng ở đây là của dân số thế giới. Đáp án: <b>population</b> (dân số).",
+            tip: "\"this growth\" là từ thay thế cho câu trước. Hãy quay lại câu trước để tìm danh từ cần điền."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 7 ? 'tf' : 'gap';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.;:!?'"’]/g, '').replace(/(\d),(\d)/g, '$1$2');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-tf">
+            <h2>Questions 1–7</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 1–7 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 1; n <= 7; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>
+
+        <div class="q-block" id="block-gap">
+            <h2>Questions 8–13</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 8–13 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>The food we grow and eat</h3>
+                <h4>Supermarkets</h4>
+                <ul>
+                    <li>sell fruit and vegetables that transport well</li>
+                    <li>want fruit and vegetables to be standard in their ${gapInput(8)}</li>
+                </ul>
+                <h4>Public awareness</h4>
+                <ul>
+                    <li>while people know about plants disappearing from ${gapInput(9)}, very few know about the decline in fruit and vegetable varieties</li>
+                </ul>
+                <h4>Extinction of food varieties</h4>
+                <ul>
+                    <li>less than 100 of the types of ${gapInput(10)} once available in the USA are still grown</li>
+                    <li>over ${gapInput(11)} % of food varieties around the world have disappeared in the last 100 years</li>
+                </ul>
+                <h4>Current problems in food production</h4>
+                <ul>
+                    <li>a particular fungus is attacking wheat in various countries</li>
+                    <li>Rick Ward believes the threat to food supplies in Asia and Africa might lead to a ${gapInput(12)}</li>
+                </ul>
+                <h4>Food production in the future</h4>
+                <ul>
+                    <li>climate change and disease may put pressure on food production</li>
+                    <li>twice the amount of food may be needed because of an increase in ${gapInput(13)}</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 8–13</div>
+            ${[8, 9, 10, 11, 12, 13].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Radio (1–7)
+        for (let n = 1; n <= 7; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        // Ô điền từ (8–13)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'tf') {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "Climate change", lvl: "b2", en: "Long-term shifts in temperatures and weather patterns", vn: "Biến đổi khí hậu", syn: "global warming, climate shift", ipa: "/ˈklaɪmət tʃeɪndʒ/" },
+        { w: "threaten", lvl: "b2", en: "To be likely to cause harm or damage", vn: "Đe dọa", syn: "endanger, imperil", ipa: "/ˈθretn/" },
+        { w: "varieties", lvl: "b2", en: "Different types or forms", vn: "Giống loài, chủng loại", syn: "kinds, sorts, strains", ipa: "/vəˈraɪətiz/" },
+        { w: "letting its crops go to seed", lvl: "b2", en: "Allowing plants to mature and produce seeds instead of harvesting", vn: "Để cây trồng ra hạt giống", syn: "going to seed, seeding out", ipa: "phrase" },
+        { w: "in stark contrast to", lvl: "b2", en: "Very different from something else", vn: "Hoàn toàn trái ngược với", syn: "opposite to, unlike", ipa: "phrase" },
+        { w: "intensively farmed fields", lvl: "b2", en: "Agricultural land farmed with high inputs", vn: "Cánh đồng canh tác thâm canh", syn: "high-yield fields, industrial farms", ipa: "phrase" },
+        { w: "soybean", lvl: "b2", en: "A legume grown for its edible beans", vn: "Đậu tương", syn: "soya, soy", ipa: "/ˈsɔɪbiːn/" },
+        { w: "typical", lvl: "b1", en: "Having the usual characteristics", vn: "Điển hình", syn: "standard, ordinary", ipa: "/ˈtɪpɪkl/" },
+        { w: "agriculture", lvl: "b1", en: "Farming, growing crops and raising animals", vn: "Nông nghiệp", syn: "farming, cultivation", ipa: "/ˈæɡrɪkʌltʃər/" },
+        { w: "is devoted to", lvl: "b2", en: "Dedicated to a particular purpose", vn: "Dành riêng cho, tận tụy", syn: "committed to, focused on", ipa: "phrase" },
+        { w: "seedlings", lvl: "b2", en: "Young plants grown from seeds", vn: "Cây con", syn: "saplings, sprouts", ipa: "/ˈsiːdlɪŋz/" },
+        { w: "morning glory", lvl: "b2", en: "A climbing plant with trumpet-shaped flowers", vn: "Hoa bìm bìm", syn: "ipomoea", ipa: "/ˈmɔːnɪŋ ɡlɔːri/" },
+        { w: "preserve", lvl: "b2", en: "To keep safe from harm or decay", vn: "Bảo tồn", syn: "conserve, protect", ipa: "/prɪˈzɜːv/" },
+        { w: "heirloom plants", lvl: "b2", en: "Traditional plant varieties passed down", vn: "Giống cây truyền thống", syn: "heritage plants, old cultivars", ipa: "phrase" },
+        { w: "exchange", lvl: "b2", en: "The act of giving and receiving", vn: "Sự trao đổi", syn: "trade, swap", ipa: "/ɪksˈtʃeɪndʒ/" },
+        { w: "donated", lvl: "b2", en: "Given to a charity or bank", vn: "Quyên góp, hiến tặng", syn: "contributed, gifted", ipa: "/dəʊˈneɪtɪd/" },
+        { w: "cellars", lvl: "b2", en: "Underground rooms for storage", vn: "Hầm rượu, tầng hầm", syn: "basements, vaults", ipa: "/ˈseləz/" },
+        { w: "barn", lvl: "b1", en: "Large farm building for storage or livestock", vn: "Chuồng trại, nhà kho", syn: "shed, outbuilding", ipa: "/bɑːn/" },
+        { w: "herbs", lvl: "b1", en: "Plants used for flavoring or medicine", vn: "Cây thảo mộc", syn: "aromatic plants, spices", ipa: "/hɜːbz/" },
+        { w: "telephone directory", lvl: "b2", en: "A book listing telephone numbers", vn: "Danh bạ điện thoại", syn: "phone book", ipa: "phrase" },
+        { w: "exotic", lvl: "b2", en: "Originating from a distant foreign country", vn: "Kỳ lạ, ngoại lai", syn: "unusual, foreign", ipa: "/ɪɡˈzɒtɪk/" },
+        { w: "archaeologists", lvl: "b2", en: "Scientists who study past human activity", vn: "Nhà khảo cổ học", syn: "excavators, prehistorians", ipa: "/ˌɑːkiˈɒlədʒɪsts/" },
+        { w: "emphasizes", lvl: "b2", en: "Gives special importance to", vn: "Nhấn mạnh", syn: "stresses, highlights", ipa: "/ˈemfəsaɪzɪz/" },
+        { w: "squeezed", lvl: "b2", en: "Pressed or forced out", vn: "Ép, chèn ép", syn: "forced, pushed", ipa: "/skwiːzd/" },
+        { w: "wander", lvl: "b1", en: "Walk slowly without purpose", vn: "Đi lang thang", syn: "stroll, roam", ipa: "/ˈwɒndər/" },
+        { w: "well stocked supermarkets", lvl: "b2", en: "Shops with a wide range of goods", vn: "Siêu thị đầy đủ hàng hóa", syn: "fully supplied stores", ipa: "phrase" },
+        { w: "flora and fauna", lvl: "b2", en: "Plants and animals of a region", vn: "Hệ động thực vật", syn: "wildlife, biota", ipa: "/ˈflɔːrə ænd ˈfɔːnə/" },
+        { w: "parallel", lvl: "b2", en: "Similar or comparable", vn: "Tương tự, song song", syn: "analogous, corresponding", ipa: "/ˈpærəlel/" },
+        { w: "diversity", lvl: "b2", en: "Variety, range of different things", vn: "Sự đa dạng", syn: "multifariousness, variety", ipa: "/daɪˈvɜːsəti/" },
+        { w: "extinction", lvl: "b2", en: "State of being no longer existing", vn: "Sự tuyệt chủng", syn: "disappearance, dying out", ipa: "/ɪkˈstɪŋkʃən/" },
+        { w: "thrived", lvl: "b2", en: "Grew or developed well", vn: "Phát triển mạnh", syn: "flourished, prospered", ipa: "/θraɪvd/" },
+        { w: "the handful of", lvl: "b2", en: "A small number of", vn: "Một số ít", syn: "a few, a small amount of", ipa: "phrase" },
+        { w: "cereal", lvl: "b2", en: "Grass cultivated for grain (wheat, rice)", vn: "Ngũ cốc", syn: "grain, corn", ipa: "/ˈsɪəriəl/" },
+        { w: "fungus", lvl: "b2", en: "Spore-producing organism (mold, mushroom)", vn: "Nấm", syn: "mold, mildew", ipa: "/ˈfʌŋɡəs/" },
+        { w: "defense", lvl: "b2", en: "Resistance against attack", vn: "Sự phòng vệ", syn: "protection, immunity", ipa: "/dɪˈfens/" },
+        { w: "crops", lvl: "b1", en: "Plants grown for harvest", vn: "Cây trồng", syn: "harvests, yields", ipa: "/krɒps/" },
+        { w: "famine", lvl: "b2", en: "Extreme scarcity of food", vn: "Nạn đói", syn: "starvation, hunger", ipa: "/ˈfæmɪn/" },
+        { w: "humanitarian consequences", lvl: "b2", en: "Effects relating to human welfare", vn: "Hậu quả nhân đạo", syn: "social impact", ipa: "phrase" },
+        { w: "keep up with", lvl: "b2", en: "Manage to move at same speed/level", vn: "Theo kịp", syn: "match, maintain pace with", ipa: "phrase" },
+        { w: "urgent", lvl: "b1", en: "Requiring immediate action", vn: "Khẩn cấp", syn: "pressing, critical", ipa: "/ˈɜːdʒənt/" },
+        { w: "securing", lvl: "b2", en: "Obtaining or protecting something", vn: "Đảm bảo, bảo vệ", syn: "obtaining, safeguarding", ipa: "/sɪˈkjʊərɪŋ/" },
+        { w: "locally cultivated foods", lvl: "b2", en: "Crops grown in a specific local area", vn: "Thực phẩm canh tác địa phương", syn: "regional produce", ipa: "phrase" },
+        // New terms added:
+        { w: "Experts", lvl: "b2", en: "People with special knowledge or skill", vn: "Chuyên gia", syn: "specialists, authorities", ipa: "/ˈekspɜːts/" },
+        { w: "estimate", lvl: "b2", en: "To roughly calculate or judge", vn: "Ước tính", syn: "approximate, assess", ipa: "/ˈestɪmeɪt/" },
+        { w: "desperately", lvl: "b2", en: "In a way that shows despair or urgent need", vn: "Một cách tuyệt vọng, khẩn thiết", syn: "urgently, frantically", ipa: "/ˈdespərətli/" },
+        { w: "a particular cause for concern", lvl: "b2", en: "A specific reason to worry", vn: "Một nguyên nhân đặc biệt đáng lo ngại", syn: "a specific worry, a reason for alarm", ipa: "phrase" },
+        { w: "identified", lvl: "b2", en: "Recognized or discovered", vn: "Được xác định, nhận ra", syn: "detected, spotted", ipa: "/aɪˈdentɪfaɪd/" },
+        { w: "predict", lvl: "b2", en: "To say what will happen in the future", vn: "Dự đoán", syn: "forecast, foresee", ipa: "/prɪˈdɪkt/" },
+        { w: "make its way into", lvl: "b2", en: "To move or progress gradually into", vn: "Tiến vào, xâm nhập vào", syn: "enter, penetrate", ipa: "phrase" },
+        { w: "eventually", lvl: "b2", en: "In the end, after some time", vn: "Cuối cùng", syn: "ultimately, finally", ipa: "/ɪˈventʃuəli/" },
+        { w: "Roughly", lvl: "b2", en: "Approximately, not exactly", vn: "Khoảng, xấp xỉ", syn: "about, around, approximately", ipa: "/ˈrʌfli/" },
+        { w: "primary", lvl: "b2", en: "Main, most important", vn: "Chính, chủ yếu", syn: "principal, chief", ipa: "/ˈpraɪməri/" },
+        { w: "food yield", lvl: "b2", en: "The amount of food produced", vn: "Năng suất lương thực", syn: "crop output, harvest amount", ipa: "phrase" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
